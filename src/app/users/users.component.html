@@ -1,0 +1,27 @@
+<div class="container mt-5">
+  <input type="text" class="form-control mb-3" [formControl]="search" placeholder="Search by name or email..." />
+
+
+  <table *ngIf="!errorMessage" class="table table-striped">
+    <thead>
+      <tr>
+        <th>Sl no</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Company</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let userData of userDatas">
+        <td>{{ userData.id }}</td>
+        <td>
+          <a routerLink="/user/{{ userData.id }}">{{ userData.name }}</a>
+        </td>
+        <td>{{ userData.email }}</td>
+        <td>{{ userData.phone }}</td>
+        <td>{{ userData.company.name }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

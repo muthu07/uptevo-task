@@ -1,0 +1,26 @@
+<div class="container mt-5">
+  <button class="btn btn-secondary mb-3" (click)="goBack()">Back to List</button>
+
+  <div *ngIf="isLoading" class="text-center">
+    <p>Loading user details...</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="activatedUser && !errorMessage" class="card">
+    <div class="card-header">
+      <h3>{{ activatedUser.name }}</h3>
+    </div>
+    <div class="card-body">
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <h5>Contact Information</h5>
+          <p><strong>Email:</strong> <a [href]="'mailto:' + activatedUser.email">{{ activatedUser.email }}</a></p>
+          <p><strong>Phone:</strong> {{ activatedUser.phone }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
